@@ -35,7 +35,7 @@ public class JournalEntryControllerV2 {
             journalEntryService.saveEntry(myEntry);
             return new ResponseEntity<>(myEntry, HttpStatus.CREATED);
         }catch (Exception e){
-            return new ResponseEntity<>(HttpStatus.BAD_GATEWAY);
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
 
     }
@@ -45,18 +45,18 @@ public class JournalEntryControllerV2 {
         Optional<JournalEntry> journalEntry = journalEntryService.findEntryById(id);
         if(journalEntry.isPresent()){
             return new ResponseEntity<>(journalEntry.get(), HttpStatus.FOUND);
-        }
+}
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-    }
+        }
 
-    @DeleteMapping("{id}")
-    public ResponseEntity<?> deleteJournalEntryById(@PathVariable ObjectId id){
-        journalEntryService.deleteEntryById(id);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-    }
+@DeleteMapping("{id}")
+public ResponseEntity<?> deleteJournalEntryById(@PathVariable ObjectId id){
+    journalEntryService.deleteEntryById(id);
+    return new ResponseEntity<>(HttpStatus.OK);
+}
 
-    @PutMapping("{id}")
-    public ResponseEntity<JournalEntry> updateJournalEntryById(@PathVariable ObjectId id, @RequestBody JournalEntry newEntry){
+@PutMapping("{id}")
+public ResponseEntity<JournalEntry> updateJournalEntryById(@PathVariable ObjectId id, @RequestBody JournalEntry newEntry){
         JournalEntry oldEntry = journalEntryService.findEntryById(id).orElse(null);
 
         if(oldEntry != null){
